@@ -1047,16 +1047,16 @@ const counters = [
 ];;
 
 const homeBanners = [
-    {
-        background: "/nmenterpriseimages/banner/homeslider3.png",
-        preTitle: "RMC & Concrete Equipment Solutions",
-        title: "Reliable Solutions For",
-        titleLine: "RMC & Concrete Equipment",
-        buttonText: "About N.M. Enterprises",
-        buttonLink: "/about",
-        buttonDataText: "About N.M. Enterprises",
-        backgroundClass: "industry-bg-3"
-    },
+    // {
+    //     background: "/nmenterpriseimages/banner/homeslider3.png",
+    //     preTitle: "RMC & Concrete Equipment Solutions",
+    //     title: "Reliable Solutions For",
+    //     titleLine: "RMC & Concrete Equipment",
+    //     buttonText: "About N.M. Enterprises",
+    //     buttonLink: "/about",
+    //     buttonDataText: "About N.M. Enterprises",
+    //     backgroundClass: "industry-bg-3"
+    // },
 
     {
         background: "/nmenterpriseimages/banner/homeslider1.png",
