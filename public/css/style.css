@@ -46875,7 +46875,7 @@ edit .quantity-edit button {
   margin-left: 30px;
   text-align: center;
   font-size: 12px;
-  top: 50%;
+  bottom: 8%;
   right: 40px;
   transform: translate(-50%, -50%);
   font-weight: 500;

@@ -11,6 +11,7 @@ const getAllContact = async (req, res) => {
 
         res.render("contact", {
             services,
+            recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY,
             success: req.query.success === "1"
         });
 
@@ -34,6 +35,58 @@ const getAllContact = async (req, res) => {
 const sendContactMail = async (req, res) => {
 
     try {
+
+        const captchaToken = req.body["g-recaptcha-response"];
+
+        if (!captchaToken) {
+            return res.status(400).json({
+                success: false,
+                message: "Please complete the reCAPTCHA verification."
+            });
+        }
+
+        if (!process.env.RECAPTCHA_SECRET_KEY) {
+            console.error("CAPTCHA verification unavailable: secret key is not configured.");
+            return res.status(503).json({
+                success: false,
+                message: "Unable to verify reCAPTCHA right now. Please try again."
+            });
+        }
+
+        try {
+            const captchaResponse = await fetch(
+                "https://www.google.com/recaptcha/api/siteverify",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: new URLSearchParams({
+                        secret: process.env.RECAPTCHA_SECRET_KEY,
+                        response: captchaToken
+                    })
+                }
+            );
+
+            if (!captchaResponse.ok) {
+                throw new Error("CAPTCHA verification service returned an unsuccessful status.");
+            }
+
+            const captchaResult = await captchaResponse.json();
+
+            if (!captchaResult || captchaResult.success !== true) {
+                return res.status(400).json({
+                    success: false,
+                    message: "reCAPTCHA verification failed. Please try again."
+                });
+            }
+        } catch (error) {
+            console.error("CAPTCHA verification request failed.");
+            return res.status(503).json({
+                success: false,
+                message: "Unable to verify reCAPTCHA right now. Please try again."
+            });
+        }
 
         // ===============================
         // GET FORM VALUES

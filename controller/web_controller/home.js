@@ -9,6 +9,7 @@ const getAllHome = async (req, res) => {
       counters,
       services,
       products,
+      recaptchaSiteKey: process.env.RECAPTCHA_SITE_KEY,
     });
   } catch (error) {
     res.status(500).json({ error: error.message });

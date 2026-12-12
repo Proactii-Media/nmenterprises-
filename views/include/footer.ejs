@@ -265,6 +265,9 @@
                         "✅ Your message has been sent successfully!";
 
                     form.reset();
+                    if (window.grecaptcha) {
+                        window.grecaptcha.reset();
+                    }
 
                 } else {
 
@@ -275,6 +278,10 @@
 
                     successMsg.textContent =
                         "❌ " + (result.message || "Something went wrong. Please try again.");
+
+                    if (window.grecaptcha) {
+                        window.grecaptcha.reset();
+                    }
                 }
 
             } catch (error) {
@@ -288,6 +295,10 @@
 
                 successMsg.textContent =
                     "❌ Unable to connect to server. Please try again.";
+
+                if (window.grecaptcha) {
+                    window.grecaptcha.reset();
+                }
 
             } finally {
 
