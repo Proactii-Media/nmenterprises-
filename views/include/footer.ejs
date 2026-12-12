@@ -264,6 +264,10 @@
                     successMsg.textContent =
                         "✅ Your message has been sent successfully!";
 
+                        setTimeout(() => {
+                        successMsg.style.display = "none";
+                    }, 4000);
+
                     form.reset();
                     if (window.grecaptcha) {
                         window.grecaptcha.reset();
